@@ -1,0 +1,130 @@
+/* TŁO */
+body {
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background: linear-gradient(135deg, #ffb6e6, #ffe6f7);
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+}
+
+.stage {
+  position: relative;
+  width: 360px; /* tyle co telefon */
+  height: 680px; /* trochę wyżej niż telefon, by był luz na zawieszkę */
+}
+
+/* TELEFON */
+.phone {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 360px;
+  height: 645px;
+  background: #fff0fa;
+  border: 12px solid #000;
+  border-radius: 40px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* „głośnik” u góry */
+.phone::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 18px;
+  background: #000;
+  border-radius: 10px;
+}
+
+/* UI wewnątrz */
+.phone h1 {
+  text-align: center;
+  color: #ff4da6;
+  margin: 24px 0 10px;
+  font-size: 22px;
+}
+
+.input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 0 20px;
+}
+
+#itemInput {
+  padding: 12px;
+  border: 2px solid #ff4da6;
+  border-radius: 20px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+}
+
+#addBtn {
+  background: #ff85c5;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+#addBtn:hover { background: #ff8bc5; }
+
+#list {
+  flex: 1;
+  list-style: none;
+  padding: 10px 20px 20px;
+  margin: 0;
+  overflow-y: auto;
+}
+
+#list li {
+  background: #fff;
+  margin: 10px 0;
+  padding: 12px 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+
+#list li span.text {
+  flex: 1;
+  margin-right: 10px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+#list li span.qty {
+  min-width: 24px;
+  text-align: center;
+  font-weight: bold;
+  color: #ff8bc5;
+}
+
+#list li button {
+  border: none;
+  background: #ff8bc5;
+  color: white;
+  font-size: 14px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#list li button:hover {
+  background: #e60073;
+}
